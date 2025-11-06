@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>UB Browser</title>
+        <link rel="stylesheet" href="css/i.css">
+    </head>
+    <body class="dark-mode">
+        <div class="browser">
+            <div class="tabsBar">
+                <div class="tabs" id="tabs"></div>
+                <button class="new-tab" id="newTab">+</button>
+            </div>
+            <div class="toolbar">
+                <div class="controls">
+                    <button id="back">←</button>
+                    <button id="forward">→</button>
+                    <button id="reload">↻</button>
+                </div>
+                <input class="address-bar" id="addressBar" placeholder="Enter URL or search...">
+                <div class="controls">
+                    <button id="bookmark">★</button>
+                    <button id="settings">⚙</button>
+                    <button id="tDarkMode">☀️</button>
+                </div>
+            </div>
+            <iframe id="webview" src="about:blank" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+        </div>
+    
+        <div id="settingsPage" style="display: none;">
+            <h2>Browser Settings</h2>
+            <div>
+                <label for="zoomLevel">Zoom Level:</label>
+                <input type="range" min="50" max="200" step="10" value="100" id="zoomLevel">
+                <input type="number" min="50" max="200" step="10" value="100" id="zoomLevelNumber">
+            </div>
+            <div>
+                <label for="fontSize">Font Size:</label>
+                <input type="range" min="10" max="30" step="1" value="16" id="fontSize">
+                <input type="number" min="10" max="30" step="1" value="16" id="fontSizeNumber">
+            </div>
+            <!-- <div>
+                <label for="enableCookies">Enable Cookies:</label>
+                <input type="checkbox" id="enableCookies" checked>
+            </div> -->
+            <button id="saveSettings">Save Settings</button>
+            <button id="closeBtn">Cancel</button>
+        </div>
+        <script async src="scripts/browser/main.js"></script>
+    </body>
+</html>
